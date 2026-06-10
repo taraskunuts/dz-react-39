@@ -1,36 +1,29 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { login } from "../redux/auth/operations";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginPage() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = e => {
     e.preventDefault();
 
-    console.log({
-      email,
-      password,
+    dispatch(login({ email, password })).then(res => {
+      if (res.meta.requestStatus === "fulfilled") {
+        navigate("/contacts");
+      }
     });
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Login</h2>
-
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-      />
-
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={e => setPassword(e.target.value)}
-      />
-
+      <input value={email} onChange={e => setEmail(e.target.value)} placeholder="email" />
+      <input value={password} onChange={e => setPassword(e.target.value)} placeholder="password" type="password" />
       <button type="submit">Login</button>
     </form>
   );
